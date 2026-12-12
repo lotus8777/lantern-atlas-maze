@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Atlas — a maze expedition</title>
+<meta name="description" content="Lantern Atlas: chart a lantern-lit maze, gather moon shards, and open the gate before your oil runs low. Plays offline in a desktop browser.">
+<style>
+  html, body { margin: 0; padding: 0; background: #07131c; min-height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(1100px 620px at 22% 8%, #173a3a 0%, rgba(23,58,58,0) 60%),
+      radial-gradient(900px 700px at 88% 92%, #2a2140 0%, rgba(42,33,64,0) 55%),
+      #07131c;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #stage { position: relative; line-height: 0; }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto; display: block; cursor: crosshair;
+    box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(232,197,120,.25);
+    border-radius: 10px; background: #0b1e28;
+  }
+  #fallback {
+    color: #e8dcc0; line-height: 1.5; max-width: 640px; padding: 24px;
+    font-size: 18px; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Lantern Atlas maze game. Use W A S D or arrow keys to walk, or click a corridor to walk there."></canvas>
+  <noscript><div id="fallback">Lantern Atlas needs JavaScript: the whole maze is drawn and played in your browser, offline, from these files alone.</div></noscript>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
